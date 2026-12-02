@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Van Xuan - Pages</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6efe0;
+        --fg: #3f3222;
+        --dim: #7a6448;
+        --card: rgba(139, 115, 85, 0.08);
+        --line: #9d8660;
+        --accent: #8b2f2f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1a16;
+          --fg: #ece3d2;
+          --dim: #b3a084;
+          --card: rgba(255, 255, 255, 0.05);
+          --line: #5a4a35;
+          --accent: #d07a6a;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px 16px 56px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 1.8rem; margin: 0 0 6px; line-height: 1.25; }
+      p { margin: 0 0 10px; }
+      .lead { color: var(--dim); margin-bottom: 22px; }
+      .links { list-style: none; padding: 0; margin: 0; }
+      .links li + li { margin-top: 12px; }
+      .card-link {
+        display: block;
+        padding: 16px 18px;
+        background: var(--card);
+        border-radius: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .card-link:hover, .card-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .card-link strong { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+      .card-link span { color: var(--dim); font-size: 0.94rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Pages</h1>
+      <p class="lead">Available pages on this site.</p>
+
+      <ul class="links">
+        <li>
+          <a class="card-link" href="chinese-chess.html">
+            <strong>Chinese Chess (Xiangqi)</strong>
+            <span>Introduction to the app and how to join the tester experiment.</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

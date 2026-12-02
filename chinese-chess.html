@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chinese Chess (Xiangqi) — Thien Nien Ky</title>
+    <meta
+      name="description"
+      content="Chinese Chess (Xiangqi) is a mobile board game app with AI, online play, and move history. Join the tester group and install it from Google Play."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6efe0;
+        --fg: #3f3222;
+        --dim: #7a6448;
+        --card: rgba(139, 115, 85, 0.08);
+        --line: #9d8660;
+        --accent: #8b2f2f;
+        --accent-soft: rgba(139, 47, 47, 0.1);
+        --btn-fg: #fffaf0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1a16;
+          --fg: #ece3d2;
+          --dim: #b3a084;
+          --card: rgba(255, 255, 255, 0.05);
+          --line: #5a4a35;
+          --accent: #d07a6a;
+          --accent-soft: rgba(208, 122, 106, 0.14);
+          --btn-fg: #1d1a16;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 24px 16px 56px;
+        background: var(--bg);
+        color: var(--fg);
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 1.8rem; margin: 0 0 6px; line-height: 1.25; }
+      h2 { font-size: 1.05rem; margin: 26px 0 8px; }
+      p { margin: 0 0 10px; }
+      .lead { color: var(--dim); font-size: 1rem; margin-bottom: 22px; }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      section {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      section h2 { margin-top: 0; }
+      ul { margin: 0; padding-left: 20px; }
+      li + li { margin-top: 6px; }
+      .steps { list-style: none; padding: 0; margin: 0; }
+      .steps li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+      .steps li:first-child { border-top: 0; padding-top: 0; }
+      .steps li:last-child { padding-bottom: 0; }
+      .step-num {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+      .step-body p { margin: 0 0 8px; }
+      .step-body p:last-child { margin-bottom: 0; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+      .btn {
+        display: inline-block;
+        padding: 9px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--btn-fg);
+      }
+      .btn-primary:hover, .btn-primary:focus-visible { filter: brightness(1.08); }
+      .btn-secondary {
+        border: 1px solid var(--line);
+        color: var(--fg);
+      }
+      .btn-secondary:hover, .btn-secondary:focus-visible { background: var(--card); }
+      .note { color: var(--dim); font-size: 0.92rem; }
+      hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 24px; }
+      a { color: inherit; }
+      footer { color: var(--dim); font-size: 0.9rem; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Mobile board game</p>
+      <h1>Chinese Chess (Xiangqi)</h1>
+      <p class="lead">
+        A classic Xiangqi game for Android, built for thoughtful play — challenge the built-in AI,
+        play online with other people, and review every move.
+      </p>
+
+      <section>
+        <h2>About the app</h2>
+        <p>
+          Chinese Chess (Xiangqi) brings the traditional board game to your phone with a clean
+          touch interface and a strong built-in engine. You can play a quick game against the AI,
+          sign in for online matches, or step through your move history to study a position.
+        </p>
+      </section>
+
+      <section>
+        <h2>Features</h2>
+        <ul>
+          <li><strong>Play vs AI</strong> — Start a new game against the built-in Negamax engine and choose the thinking time that fits you.</li>
+          <li><strong>Online play</strong> — Sign in with Google, find opponents through matchmaking, and play rated games with clocks.</li>
+          <li><strong>Game tools</strong> — Undo, redo, and browse move history to review how a game unfolded.</li>
+          <li><strong>Made for mobile</strong> — Designed for Android with a board-first layout and touch-friendly controls.</li>
+        </ul>
+      </section>
+
+      <section id="experiment">
+        <h2>Join the experiment</h2>
+        <p>
+          We are looking for early testers to try the app and help us improve it. To participate,
+          follow these steps:
+        </p>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <p><strong>Join the tester group</strong></p>
+              <p class="note">
+                Join the Google Group for Xiangqi VN testers. This gives your Google account access
+                to the test release on Google Play.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://groups.google.com/g/xiangqi-vn-testers/about"
+                  rel="noopener noreferrer"
+                >Join tester group</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body">
+              <p><strong>Install the app</strong></p>
+              <p class="note">
+                After joining the group, install Chinese Chess from Google Play using the same
+                Google account.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://play.google.com/store/apps/details?id=net.thiennienky.cc"
+                  rel="noopener noreferrer"
+                >Install on Google Play</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="note" style="margin-top: 14px;">
+          If Google Play says the app is unavailable, make sure you joined the group with the same
+          account you use on Play Store, then try again after a few minutes.
+        </p>
+      </section>
+
+      <section>
+        <h2>Privacy and contact</h2>
+        <p>
+          The app can be played without an account against the AI. Online play uses Google sign-in.
+          Read the full <a href="privacy.html">Privacy Policy</a> for details.
+        </p>
+        <p>
+          Questions or feedback: <a href="mailto:dovanxuan2008@gmail.com">dovanxuan2008@gmail.com</a>
+        </p>
+      </section>
+
+      <hr />
+
+      <p class="eyebrow" lang="vi">Trò chơi bàn cờ trên di động</p>
+      <h1 lang="vi">Cờ tướng (Chinese Chess)</h1>
+      <p class="lead" lang="vi">
+        Trò chơi cờ tướng cổ điển cho Android — đấu với AI tích hợp, chơi trực tuyến với người khác,
+        và xem lại từng nước đi.
+      </p>
+
+      <section lang="vi">
+        <h2>Giới thiệu</h2>
+        <p>
+          Cờ tướng (Chinese Chess) mang bàn cờ truyền thống lên điện thoại với giao diện chạm gọn gàng
+          và động cơ AI tích hợp. Bạn có thể chơi nhanh với AI, đăng nhập để đấu trực tuyến, hoặc xem
+          lại lịch sử nước đi để nghiên cứu thế cờ.
+        </p>
+      </section>
+
+      <section lang="vi">
+        <h2>Tính năng</h2>
+        <ul>
+          <li><strong>Chơi với AI</strong> — Bắt đầu ván mới với động cơ Negamax tích hợp và chọn thời gian suy nghĩ phù hợp.</li>
+          <li><strong>Chơi trực tuyến</strong> — Đăng nhập bằng Google, tìm đối thủ qua ghép trận và chơi các ván có xếp hạng, có đồng hồ.</li>
+          <li><strong>Công cụ ván cờ</strong> — Hoàn tác, làm lại và xem lịch sử nước đi để đánh giá lại ván đấu.</li>
+          <li><strong>Dành cho di động</strong> — Thiết kế cho Android, ưu tiên bàn cờ và điều khiển chạm.</li>
+        </ul>
+      </section>
+
+      <section lang="vi" id="thu-nghiem">
+        <h2>Tham gia thử nghiệm</h2>
+        <p>
+          Chúng tôi đang tìm người dùng thử sớm để trải nghiệm ứng dụng và góp ý cải thiện. Để tham gia,
+          hãy làm theo các bước sau:
+        </p>
+        <ol class="steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <p><strong>Tham gia nhóm kiểm thử</strong></p>
+              <p class="note">
+                Tham gia Google Group dành cho người kiểm thử Xiangqi VN. Việc này giúp tài khoản
+                Google của bạn có quyền truy cập bản thử nghiệm trên Google Play.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://groups.google.com/g/xiangqi-vn-testers/about"
+                  rel="noopener noreferrer"
+                >Tham gia nhóm kiểm thử</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body">
+              <p><strong>Cài đặt ứng dụng</strong></p>
+              <p class="note">
+                Sau khi tham gia nhóm, hãy cài Cờ tướng từ Google Play bằng cùng tài khoản Google.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://play.google.com/store/apps/details?id=net.thiennienky.cc"
+                  rel="noopener noreferrer"
+                >Cài đặt trên Google Play</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="note" style="margin-top: 14px;">
+          Nếu Google Play báo ứng dụng chưa khả dụng, hãy kiểm tra bạn đã tham gia nhóm bằng đúng
+          tài khoản dùng trên Play Store, rồi thử lại sau vài phút.
+        </p>
+      </section>
+
+      <section lang="vi">
+        <h2>Quyền riêng tư và liên hệ</h2>
+        <p>
+          Bạn có thể chơi với AI mà không cần tài khoản. Chơi trực tuyến dùng đăng nhập Google.
+          Xem <a href="privacy.html">Chính sách quyền riêng tư</a> để biết chi tiết.
+        </p>
+        <p>
+          Câu hỏi hoặc góp ý: <a href="mailto:dovanxuan2008@gmail.com">dovanxuan2008@gmail.com</a>
+        </p>
+      </section>
+
+      <footer>
+        <p>Chinese Chess (Xiangqi) / Cờ tướng</p>
+      </footer>
+    </main>
+  </body>
+</html>
